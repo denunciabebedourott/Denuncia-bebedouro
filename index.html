@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Denúncia Bebedouro - UEB Haydee Chaves</title>
+  <style>
+    :root {
+      --azul: #1f6f9f;
+      --azul-escuro: #155377;
+      --verde: #1e7b3c;
+      --laranja: #f0a020;
+      --vermelho: #c0392b;
+      --fundo: #eef6fb;
+      --texto: #1d3b4f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--fundo);
+      color: var(--texto);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, var(--azul), var(--azul-escuro));
+      color: #fff;
+      padding: 32px 16px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.6rem; }
+    header p { margin: 0; opacity: 0.9; }
+    main {
+      max-width: 760px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      margin-bottom: 20px;
+    }
+    .aviso {
+      background: #fff4e5;
+      border-left: 5px solid var(--laranja);
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+    h2 { margin: 0 0 8px; font-size: 1.25rem; }
+    .ajuda { color: #56707f; font-size: 0.92rem; margin: 0 0 14px; }
+    label { display: block; font-weight: 600; margin: 14px 0 6px; }
+    select, textarea {
+      width: 100%;
+      padding: 11px;
+      font-size: 1rem;
+      border: 1px solid #b7c9d6;
+      border-radius: 10px;
+      font-family: inherit;
+      background: #fff;
+    }
+    textarea { min-height: 96px; resize: vertical; }
+    button.principal {
+      margin-top: 18px;
+      width: 100%;
+      padding: 14px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      background: var(--azul);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button.principal:hover { background: var(--azul-escuro); }
+    button.principal:disabled { opacity: 0.6; cursor: wait; }
+    .msg { margin-top: 12px; font-size: 0.95rem; min-height: 1.2em; }
+    .msg.ok { color: var(--verde); }
+    .msg.erro { color: var(--vermelho); }
+
+    .filtro-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .denuncia {
+      border: 1px solid #dde7ee;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .denuncia.prioridade { border-color: var(--laranja); background: #fffaf0; }
+    .votos {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 52px;
+    }
+    .votos button {
+      background: #eef6fb;
+      border: 1px solid #b7c9d6;
+      border-radius: 8px;
+      width: 40px;
+      height: 32px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .votos button:hover { background: #d9ecf7; }
+    .votos button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .saldo { font-weight: 700; font-size: 1.1rem; margin: 4px 0; }
+    .corpo { flex: 1; }
+    .meta { font-size: 0.85rem; color: #56707f; margin-bottom: 4px; }
+    .titulo { font-weight: 700; margin-bottom: 4px; }
+    .descricao { margin: 0; word-break: break-word; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .badge.alta { background: var(--laranja); color: #4a2b00; }
+    .badge.recebida { background: #e3edf4; color: var(--azul-escuro); }
+    .vazio { text-align: center; color: #56707f; padding: 24px 0; }
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #667;
+      padding: 16px;
+    }
+    @media (max-width: 520px) {
+      .votos button { width: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Denúncia Bebedouro</h1>
+  <p>UEB Haydee Chaves · Anônimo, rápido e de todos</p>
+</header>
+
+<main>
+
+  <div class="aviso">
+    <strong>Antes de enviar:</strong> não toque em partes elétricas expostas. Em caso de choque, risco ou emergência, avise imediatamente um adulto da escola.
+  </div>
+
+  <section class="card">
+    <h2>Enviar denúncia</h2>
+    <p class="ajuda">Sem nome, sem e-mail, sem contato. Sua denúncia aparece na lista para os colegas votarem.</p>
+
+    <form id="form">
+      <label for="bebedouro">Onde está o problema?</label>
+      <select id="bebedouro" required>
+        <option value="">Selecione o bebedouro</option>
+        <option>Bebedouro 1 - Pátio</option>
+        <option>Bebedouro 2 - Corredor</option>
+        <option>Bebedouro 3 - Biblioteca</option>
+        <option>Outro local</option>
+      </select>
+
+      <label for="problema">Qual é o problema?</label>
+      <select id="problema" required>
+        <option value="">Selecione o tipo</option>
+        <option>Vazamento de água</option>
+        <option>Bica quebrada ou solta</option>
+        <option>Sem água ou sem pressão</option>
+        <option>Falha elétrica</option>
+        <option>Sujeira ou mau cheiro</option>
+        <option>Outro</option>
+      </select>
+
+      <label for="descricao">O que está acontecendo?</label>
+      <textarea id="descricao" maxlength="500" required placeholder="Ex.: pingando sem parar pela base da bica"></textarea>
+
+      <button type="submit" class="principal" id="btn-enviar">Enviar denúncia anônima</button>
+      <div class="msg" id="msg-form"></div>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="filtro-topo">
+      <div>
+        <h2>Denúncias recentes</h2>
+        <p class="ajuda" style="margin:0">Vote para dar prioridade. Com votos suficientes, a denúncia vai direto para a manutenção.</p>
+      </div>
+      <button class="principal" id="btn-atualizar" style="width:auto;margin:0;padding:10px 16px;">Atualizar</button>
+    </div>
+    <div id="lista"><div class="vazio">Carregando denúncias...</div></div>
+  </section>
+
+</main>
+
+<footer>
+  Denúncias anônimas. Os dados são usados apenas para o reparo dos bebedouros.
+</footer>
+
+<script>
+  const API_URL = 'https://script.google.com/macros/s/AKfycbzd2wdNyJs1A60arGFipNRKJ09AbHw4nETPYq8utFM8SLfdzorWh7aTGJIMtnsoGI5k/exec';
+
+  function obterToken() {
+    let t = localStorage.getItem('token_denuncias');
+    if (!t) {
+      t = crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now();
+      localStorage.setItem('token_denuncias', t);
+    }
+    return t;
+  }
+
+  function votosDados() {
+    return JSON.parse(localStorage.getItem('votos_denuncias') || '{}');
+  }
+
+  function salvarVoto(id, voto) {
+    const v = votosDados();
+    v[id] = voto;
+    localStorage.setItem('votos_denuncias', JSON.stringify(v));
+  }
+
+  function formatarData(d) {
+    const data = new Date(d);
+    if (isNaN(data)) return '';
+    return data.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  }
+
+  function rotuloStatus(status) {
+    if (status === 'Prioridade alta') return '<span class="badge alta">Prioridade alta</span>';
+    return '<span class="badge recebida">Recebida</span>';
+  }
+
+  async function chamarAPI(metodo, corpo) {
+    const opcoes = metodo === 'GET'
+      ? {}
+      : { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(corpo) };
+    const url = metodo === 'GET' ? API_URL + '?acao=listar' : API_URL;
+    const r = await fetch(url, opcoes);
+    return r.json();
+  }
+
+  async function carregarLista() {
+    const lista = document.getElementById('lista');
+    try {
+      const dados = await chamarAPI('GET');
+      if (!dados.itens || dados.itens.length === 0) {
+        lista.innerHTML = '<div class="vazio">Nenhuma denúncia ainda. Seja o primeiro a avisar!</div>';
+        return;
+      }
+      const votos = votosDados();
+      lista.innerHTML = '';
+      dados.itens.forEach(item => {
+        const jaVotou = votos[item.id];
+        const prioridade = item.status === 'Prioridade alta';
+
+        const div = document.createElement('div');
+        div.className = 'denuncia' + (prioridade ? ' prioridade' : '');
+        div.innerHTML = `
+          <div class="votos">
+            <button data-id="${item.id}" data-voto="+" ${jaVotou ? 'disabled' : ''} title="Concordo">▲</button>
+            <div class="saldo">${item.saldo}</div>
+            <button data-id="${item.id}" data-voto="-" ${jaVotou ? 'disabled' : ''} title="Discordo">▼</button>
+          </div>
+          <div class="corpo">
+            <div class="meta">${formatarData(item.data)} ${rotuloStatus(item.status)}</div>
+            <div class="titulo">${item.problema} · ${item.bebedouro}</div>
+            <p class="descricao"></p>
+          </div>`;
+        div.querySelector('.descricao').textContent = item.descricao;
+        lista.appendChild(div);
+      });
+    } catch (e) {
+      lista.innerHTML = '<div class="vazio">Não foi possível carregar as denúncias agora.</div>';
+    }
+  }
+
+  async function votar(id, voto, botao) {
+    botao.disabled = true;
+    try {
+      const r = await chamarAPI('POST', { acao: 'votar', id, voto, token: obterToken() });
+      if (r.erro) {
+        alert(r.erro);
+        return;
+      }
+      salvarVoto(id, voto);
+      await carregarLista();
+    } catch (e) {
+      alert('Sem conexão. Tente novamente.');
+      botao.disabled = false;
+    }
+  }
+
+  document.getElementById('lista').addEventListener('click', e => {
+    const botao = e.target.closest('button[data-voto]');
+    if (botao && !botao.disabled) votar(botao.dataset.id, botao.dataset.voto, botao);
+  });
+
+  document.getElementById('form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = document.getElementById('msg-form');
+    const btn = document.getElementById('btn-enviar');
+    btn.disabled = true;
+    msg.className = 'msg';
+    msg.textContent = 'Enviando...';
+    try {
+      const r = await chamarAPI('POST', {
+        acao: 'criar',
+        bebedouro: document.getElementById('bebedouro').value,
+        problema: document.getElementById('problema').value,
+        descricao: document.getElementById('descricao').value
+      });
+      if (r.ok) {
+        msg.className = 'msg ok';
+        msg.textContent = 'Denúncia enviada! Obrigado por avisar.';
+        e.target.reset();
+        carregarLista();
+      } else {
+        msg.className = 'msg erro';
+        msg.textContent = r.erro || 'Não foi possível enviar.';
+      }
+    } catch (err) {
+      msg.className = 'msg erro';
+      msg.textContent = 'Sem conexão. Tente novamente.';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById('btn-atualizar').addEventListener('click', carregarLista);
+  carregarLista();
+  setInterval(carregarLista, 30000);
+</script>
+
+</body>
+</html>
